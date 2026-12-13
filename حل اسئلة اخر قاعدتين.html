@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تدريب: المفعول فيه، والمجرد والمزيد</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{ar:['Cairo','Tahoma','sans-serif']}}}}</script>
+<style>
+:root{--bg:#e9f0f3;--card:#fff;--tx:#14303b;--mu:#5b7280;--ac:#0e7c86;--ac2:#c89b3c;--bd:#d3e0e6;--ok:#157347;--okb:#e3f5ea;--wn:#9a6700;--wnb:#fff4d6;--no:#b42318;--nob:#fde8e6;--soft:#f1f7f9}
+.dark{--bg:#0d1b22;--card:#13262f;--tx:#e3eef2;--mu:#93a9b3;--ac:#4fd1c5;--ac2:#e0b45a;--bd:#25414d;--ok:#6ee7a0;--okb:#12352a;--wn:#f5c85c;--wnb:#3a2f10;--no:#ff9a8f;--nob:#3b1b18;--soft:#0f2029}
+body{background:var(--bg);color:var(--tx);font-family:Cairo,Tahoma,sans-serif;transition:background .3s,color .3s}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:20px}
+.chip{background:var(--soft);color:var(--ac);border:1px solid var(--bd);border-radius:999px;padding:2px 12px;font-size:.8rem;font-weight:600}
+.btn{border-radius:12px;padding:.6rem 1.3rem;font-weight:700;transition:transform .15s,opacity .15s}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,textarea:focus-visible,.dot:focus-visible{outline:3px solid var(--ac2);outline-offset:2px}
+.pri{background:var(--ac);color:var(--bg)}.sec{background:var(--soft);color:var(--tx);border:1px solid var(--bd)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+textarea{width:100%;min-height:130px;background:var(--soft);color:var(--tx);border:1.5px solid var(--bd);border-radius:14px;padding:.8rem 1rem;font-family:inherit;font-size:1rem;line-height:1.9}
+.qbox{background:var(--soft);border-inline-start:5px solid var(--ac2);border-radius:12px;padding:.9rem 1.1rem;line-height:2.1}
+.qbox b,.ans b{color:var(--ac)}
+.tw{overflow-x:auto;margin:.5rem 0}
+.tb{width:100%;border-collapse:collapse;font-size:.95rem}
+.tb th{background:var(--ac);color:var(--bg);padding:.5rem .7rem;text-align:center}
+.tb td{border:1px solid var(--bd);padding:.5rem .7rem;text-align:center;line-height:1.8}
+.tb tr:nth-child(even) td{background:var(--soft)}
+.res{border-radius:14px;padding:.8rem 1rem;font-weight:600;line-height:1.9}
+.r-ok{background:var(--okb);color:var(--ok)}.r-wn{background:var(--wnb);color:var(--wn)}.r-no{background:var(--nob);color:var(--no)}
+.exp{background:var(--soft);border:1px dashed var(--ac);border-radius:14px;padding:.8rem 1rem;line-height:2}
+.dot{width:26px;height:26px;border-radius:8px;font-size:.75rem;font-weight:700;border:1px solid var(--bd);background:var(--soft);color:var(--mu)}
+.dot.cur{outline:2px solid var(--ac);color:var(--ac)}.dot.ok{background:var(--ok);color:var(--card);border-color:var(--ok)}.dot.wn{background:var(--wn);color:var(--card);border-color:var(--wn)}.dot.no{background:var(--no);color:var(--card);border-color:var(--no)}
+#bar{background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .4s}
+.deco{position:fixed;pointer-events:none;color:var(--ac);opacity:.55;z-index:0}
+.fl1{animation:fl 7s ease-in-out infinite}.fl2{animation:fl 9s ease-in-out infinite reverse}.fl3{animation:fl 8s ease-in-out -3s infinite}
+@keyframes fl{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-16px) rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){.fl1,.fl2,.fl3{animation:none}}
+</style>
+</head>
+<body class="min-h-screen">
+
+<!-- رسومات جانبية -->
+<div class="hidden lg:block" aria-hidden="true">
+ <svg class="deco fl1" style="right:2%;top:14%" width="110" height="110" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 80l4-16 44-44 12 12-44 44z"/><path d="M62 26l12 12M20 80l16-4" /><path d="M24 64l12 12" stroke="var(--ac2)"/></svg>
+ <svg class="deco fl2" style="right:2%;top:46%" width="120" height="100" viewBox="0 0 120 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M60 22C46 14 24 14 10 20v62c14-6 36-6 50 2 14-8 36-8 50-2V20c-14-6-36-6-50 2z"/><path d="M60 22v62"/><path d="M22 36c10-3 20-3 28 0M22 50c10-3 20-3 28 0M70 36c8-3 18-3 28 0M70 50c8-3 18-3 28 0" stroke="var(--ac2)"/></svg>
+ <svg class="deco fl3" style="right:3%;bottom:6%" width="90" height="90" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3"><circle cx="50" cy="50" r="34"/><path d="M50 30v40M30 50h40" stroke="var(--ac2)"/></svg>
+ <svg class="deco fl2" style="left:2%;top:12%" width="100" height="120" viewBox="0 0 100 120" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><rect x="14" y="18" width="62" height="86" rx="6" transform="rotate(-8 45 60)"/><rect x="26" y="12" width="62" height="86" rx="6" fill="var(--card)"/><path d="M38 34h38M38 48h38M38 62h26" stroke="var(--ac2)"/></svg>
+ <svg class="deco fl1" style="left:2%;top:44%" width="110" height="110" viewBox="0 0 110 110"><text x="55" y="78" text-anchor="middle" font-size="80" font-weight="800" fill="currentColor" font-family="Cairo,Tahoma,serif">ـَـُـِ</text></svg>
+ <svg class="deco fl3" style="left:3%;bottom:7%" width="110" height="90" viewBox="0 0 110 90"><text x="55" y="62" text-anchor="middle" font-size="46" font-weight="800" fill="currentColor" font-family="Cairo,Tahoma,serif">فَعَلَ</text></svg>
+</div>
+
+<main class="relative z-10 max-w-3xl mx-auto px-3 sm:px-4 py-5">
+ <header class="flex items-center justify-between gap-3 mb-4">
+  <div>
+   <h1 class="text-xl sm:text-2xl font-extrabold">المفعول فيه، والمجرد والمزيد</h1>
+   <p class="text-sm" style="color:var(--mu)">أبني لغتي — الصف التاسع — الوحدة الخامسة</p>
+  </div>
+  <div class="flex items-center gap-2">
+   <span id="score" class="chip">النتيجة: 0 / 16</span>
+   <button id="theme" class="btn sec" style="padding:.45rem .8rem" aria-label="تبديل الوضع الليلي والنهاري">🌙</button>
+  </div>
+ </header>
+
+ <div class="mb-2 flex justify-between text-sm font-semibold"><span id="counter"></span><span id="pct" style="color:var(--mu)"></span></div>
+ <div class="h-3 rounded-full overflow-hidden mb-3" style="background:var(--bd)"><div id="bar" class="h-full rounded-full" style="width:0"></div></div>
+ <div id="dots" class="flex flex-wrap gap-1.5 mb-4"></div>
+
+ <section class="card p-4 sm:p-6" aria-live="polite">
+  <div class="flex flex-wrap items-center gap-2 mb-3"><span id="sec" class="chip"></span><span id="head" class="chip" style="color:var(--ac2)"></span></div>
+  <div id="qtext" class="qbox mb-4"></div>
+  <label for="ta" class="block font-bold mb-2">اكتب إجابتك:</label>
+  <textarea id="ta" placeholder="اكتب إجابتك هنا ثم اضغط «تحقق من إجابتي»..."></textarea>
+  <div class="flex flex-wrap gap-2 mt-3"><button id="chk" class="btn pri">تحقق من إجابتي</button><button id="clr" class="btn sec">مسح</button></div>
+  <div id="out" class="mt-4 space-y-3"></div>
+ </section>
+
+ <nav class="flex justify-between mt-4">
+  <button id="prev" class="btn sec">▶ السابق</button>
+  <button id="next" class="btn pri">التالي ◀</button>
+ </nav>
+</main>
+
+<script>
+const N=s=>s.replace(/[\u064B-\u0652\u0640\u0670]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase();
+const C=s=>N(s).replace(/\s+/g,'');
+const has=(t,a)=>a instanceof RegExp?a.test(N(t)):(N(t).includes(N(a))||C(t).includes(C(a)));
+const T=(h,r)=>'<div class="tw"><table class="tb"><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+r.map(x=>'<tr>'+x.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const P1='أولًا: المفعول فيه', P2='ثانيًا: المجرد والمزيد';
+
+const Q=[
+{s:P1,h:'أستعد',
+q:'في كل مخطط من المخططين، اكتب المشترك بين الكلمات:<br>(١) <b>يومًا، شتاءً، صباحًا، مساءً</b><br>(٢) <b>تحتَ، غربًا، فوقَ، جنوبًا</b>',
+k:[['زمان'],['مكان']],
+a:T(['الكلمات','المشترك'],[['يومًا، شتاءً، صباحًا، مساءً','تدل على <b>زمان</b> حدوث الفعل (ظرف زمان)'],['تحتَ، غربًا، فوقَ، جنوبًا','تدل على <b>مكان</b> حدوث الفعل (ظرف مكان)']]),
+e:'كل كلمة منها اسم منصوب يبيّن زمان الفعل أو مكانه، وتسمى <b>المفعول فيه</b>. إن صلحت جوابًا عن «متى؟» فهي ظرف زمان، وإن صلحت جوابًا عن «أين؟» فهي ظرف مكان.'},
+
+{s:P1,h:'أستنتج',
+q:'اقرأ، ثم ضع خطًا تحت المفعول فيه:<br>١) ﴿<b>اليومَ</b> يَئِسَ الذين كفروا من دينكم … <b>اليومَ</b> أكملتُ لكم دينكم﴾<br>٢) «لا بدَّ من أن نعمل دون تردد … فكلُّ <b>يومٍ</b> يمضي به فرصةٌ لأبنائنا»',
+k:[['اليوم'],['مضاف اليه','مجرور']],
+a:'١) <b>اليومَ</b> (في الموضعين): مفعول فيه ظرف زمان منصوب.<br>٢) <b>يومٍ</b>: ليست مفعولًا فيه؛ هي <b>مضاف إليه مجرور</b> بعد «كل».',
+e:'الكلمة تكون مفعولًا فيه إذا دلّت على زمان الفعل أو مكانه وجاءت <b>منصوبة</b>. «يوم» الثانية مجرورة بالإضافة فتغيّر إعرابها حسب موقعها، لذلك هي اسم معرب وليست ظرفًا.'},
+
+{s:P1,h:'أستنتج',
+q:'بيّن على أي حركة تُبنى هذه الظروف، وما محلها الإعرابي عند عدم مسبوقها بحرف جر: <b>إذ</b> (وإذ قال موسى)، <b>حيثُ</b> (أقام التاجر متجره حيث يجتمع الناس)، <b>أمسِ</b> (وعدتَ أمسِ)، <b>الآنَ</b> (الآنَ أورق غصنك).',
+k:[['سكون'],['ضم'],['كسر'],['فتح'],['محل نصب']],
+a:T(['الظرف','نوعه','البناء'],[['إذ','زمان','مبني على <b>السكون</b> في محل نصب'],['حيثُ','مكان','مبني على <b>الضم</b> في محل نصب'],['أمسِ','زمان','مبني على <b>الكسر</b> في محل نصب'],['الآنَ','زمان','مبني على <b>الفتح</b> في محل نصب']]),
+e:'هذه الظروف تلزم حركة واحدة ولا تتغير بتغير موقعها، فهي <b>مبنية</b>. وإن سبقها حرف جر (مثل: من حيثُ، بأمسِ) فهي مبنية في محل <b>جر</b> بحرف الجر.'},
+
+{s:P1,h:'أوظّف (١)',
+q:'اقرأ الفقرة، وعيّن المفعول فيه: خط تحت ظرف الزمان، وخطان تحت ظرف المكان:<br>«أُسّست المؤسسة عامَ (1976م) … وتواصل المؤسسة الآنَ تطوير برامجها … وما توقفت جهودها منذ تأسيسها؛ فقد أرست أسس النجاح قبلَ سنوات. وعندَ استذكار مسيرتها تتجلى رؤيتها نحوَ شرفات التميز».',
+k:[['عام'],['الان'],['قبل'],['عند'],['نحو']],
+a:T(['ظرف زمان','ظرف مكان'],[['عامَ، الآنَ، قبلَ، عندَ','نحوَ']]),
+e:'نسأل: <b>متى؟</b> فنجد (عامَ، الآنَ، قبلَ، عندَ). ونسأل: <b>أين؟</b> فنجد (نحوَ). أما «منذ» و«في» فحرفا جر، فلا تُعد من المفعول فيه.'},
+
+{s:P1,h:'أوظّف (٢)',
+q:'استخرج المفعول فيه مما يأتي وصنّفه إلى معرب ومبني:<br>أ) ﴿أسرى بعبده <b>ليلًا</b> … الذي باركنا <b>حولَه</b>﴾<br>ب) ﴿وكان <b>وراءَهم</b> ملك﴾<br>ج) <b>الآنَ</b> أورق غصنك النضر<br>د) لا تلتمس <b>يومًا</b> رجاءً <b>عندَ</b> من جرّبته<br>هـ) العمل التطوعي ركيزة أساسية في التكافل <b>بينَ</b> المواطنين',
+k:[['ليلا'],['حوله'],['وراءهم'],['يوما'],['عند'],['بين'],['الان']],
+a:T(['مفعول فيه معرب','مفعول فيه مبني'],[['ليلًا (زمان)','الآنَ (زمان) — مبني على الفتح في محل نصب'],['حولَه (مكان)',''],['وراءَهم (مكان)',''],['يومًا (زمان)',''],['عندَ (مكان)',''],['بينَ (مكان)','']]),
+e:'<b>المعرب</b> يتغير آخره بحسب موقعه (ليلًا، حولَ، وراءَ، يومًا، عندَ، بينَ: منصوبة بالفتحة). <b>المبني</b> يلزم حركة واحدة، و«الآن» هو المبني الوحيد هنا.'},
+
+{s:P1,h:'أوظّف (٣)',
+q:'املأ الفراغ بمفعول فيه مناسب:<br>أ) تشرق الشمس ……… (ظرف زمان منصوب)<br>ب) لا تنظر ………، واسلك درب النجاح. (ظرف مكان منصوب)<br>ج) وضع محمد الورقة ……… وضع الكتب. (ظرف مكان مبني على الضم)<br>د) وصل القطار ……… (مبني على الكسر)',
+k:[['صباحا','شروقا','فجرا','نهارا','يوما','عصرا','غدا','ظهرا'],['امامك','يمينا','يسارا','شمالا','خلفك','وراءك','جنوبا','قدامك','فوقك','تحتك'],['حيث'],['امس']],
+a:'أ) تشرق الشمس <b>صباحًا</b> (ظرف زمان منصوب).<br>ب) لا تنظر <b>خلفَك / يمينًا</b> (ظرف مكان منصوب).<br>ج) وضع محمد الورقة <b>حيثُ</b> وضع الكتب (مبني على الضم في محل نصب).<br>د) وصل القطار <b>أمسِ</b> (مبني على الكسر في محل نصب؛ وهو في الحقيقة ظرف زمان).',
+e:'اختر الظرف حسب المطلوب: المنصوب يكون بفتحة أو تنوين فتح، أما المبني فاختر ما يلزم حركة واحدة: <b>حيثُ</b> للضم، و<b>أمسِ</b> للكسر.'},
+
+{s:P1,h:'أوظّف (٤)',
+q:'اضبط الكلمات التي تحتها خط، واذكر حركة آخر كل منها:<br>أ) يوفر نظام الشهادة فوائد جمّة؛ <b>إذ</b> يساعد على تزويد الطلبة بالمهارات، وهو ما يزيد فرصة توظيفهم <b>بعدَ</b> التخرج.<br>ب) كم الساعة <b>الآنَ</b>؟ فالتفت <b>نحوَ</b> الصوت، وقال له <b>قبلَ</b> أن يجيب … أعيش <b>فوقَ</b> القمر، وسقطت منه <b>منذُ</b> زمن.',
+k:[['سكون'],['فتح'],['ضم']],
+a:T(['الكلمة','الضبط','الحركة'],[['إذ','إذْ','سكون (مبنية)'],['بعدَ','بعدَ','فتحة (منصوبة)'],['الآن','الآنَ','فتحة (مبنية)'],['نحو، قبل، فوق','نحوَ، قبلَ، فوقَ','فتحة (منصوبة)'],['منذ','منذُ','ضمة (مبنية)']]),
+e:'نضبط حسب القاعدة: «إذ» تُبنى على السكون، و«الآن» على الفتح، أما (بعد، نحو، قبل، فوق) فمعربة منصوبة بالفتحة، و«منذ» مبنية على الضم.'},
+
+{s:P1,h:'أوظّف (٥)',
+q:'وظّف كلمة <b>(مساء)</b> في جملتين مفيدتين من إنشائك: في الأولى مفعول فيه (ظرف)، وفي الثانية اسم مجرور بحرف جر.',
+k:[['مساء'],[/(في|من|الي|حتي|عن|ب|ل)\s?(ال)?مساء/]],
+a:'١) أزورُ جدّتي <b>مساءً</b>. (مفعول فيه ظرف زمان منصوب)<br>٢) عدتُ من المدرسة <b>في المساءِ</b>. (المساء: اسم مجرور بحرف الجر «في»)',
+e:'في الجملة الأولى «مساءً» منصوبة وتجيب عن «متى؟». وفي الثانية سبقها حرف جر فصارت مجرورة، فلا تكون مفعولًا فيه.'},
+
+{s:P1,h:'أوظّف (٦)',
+q:'أعرب الكلمات المخطوطة:<br>أ) ﴿وسبحوه <b>بكرةً</b> وأصيلًا﴾<br>ب) نقّل فؤادك <b>حيثُ</b> شئت من الهوى<br>ج) ألا هل لنا من <b>بعدِ</b> هذا التفرق سبيلٌ',
+k:[['ظرف زمان'],['ظرف مكان'],['فتح'],['ضم'],['مجرور'],['مضاف']],
+a:'أ) <b>بكرةً</b>: مفعول فيه ظرف زمان منصوب وعلامة نصبه الفتحة الظاهرة.<br>ب) <b>حيثُ</b>: مفعول فيه ظرف مكان مبني على الضم في محل نصب.<br>ج) <b>بعدِ</b>: اسم مجرور بحرف الجر «من» وعلامة جره الكسرة، وهو مضاف. (ليس مفعولًا فيه لأنه مسبوق بحرف جر)',
+e:'نحدد أولًا: زمان أم مكان؟ ثم معرب أم مبني؟ فإن كان معربًا ذكرنا علامة النصب، وإن كان مبنيًا ذكرنا حركة البناء ومحله. وانتبه لحرف الجر فهو يُخرج الكلمة من باب المفعول فيه.'},
+
+{s:P2,h:'أستعد',
+q:'اقرأ الفقرة، وبيّن الجذر اللغوي للأفعال الملونة:<br>«<b>ابتدأ</b> التعليم الزراعي … ثم <b>تطورت</b> برامجها … فـ<b>أصبحت</b> مدرسة زراعية متوسطة <b>تمتدّ</b> الدراسة فيها ثلاث سنوات».',
+k:[['بدا','بدء'],['طور'],['صبح'],['مدد','مد']],
+a:T(['الفعل','الجذر'],[['ابتدأ','ب د أ'],['تطورت','ط و ر'],['أصبحت','ص ب ح'],['تمتدّ','م د د']]),
+e:'الجذر هو الحروف الأصلية التي تتكون منها الكلمة. نحذف أحرف الزيادة ونرجع الفعل إلى الماضي المجرد؛ فيبقى أصل الكلمة.'},
+
+{s:P2,h:'أستنتج',
+q:'صنّف الأفعال الآتية إلى مجرد ثلاثي ومجرد رباعي: <b>كفروا، ينعق، يسمع، يعقلون، قضى، كتب، سبقت، زلزل</b>.',
+k:[['ثلاثي'],['رباعي'],['زلزل']],
+a:T(['مجرد ثلاثي','مجرد رباعي'],[['كفروا (ك ف ر)، ينعق (ن ع ق)، يسمع (س م ع)، يعقلون (ع ق ل)، قضى (ق ض ي)، كتب (ك ت ب)، سبقت (س ب ق)','زلزل (ز ل ز ل)']]),
+e:'الفعل المجرد جميع حروفه أصلية ولا نستغني عن أي حرف فيه. إن كانت أحرفه الأصلية ثلاثة فهو <b>ثلاثي</b>، وإن كانت أربعة (مثل زلزل) فهو <b>رباعي</b>. واو الجماعة وتاء التأنيث ضمائر وليست من الجذر.'},
+
+{s:P2,h:'أستنتج',
+q:'عيّن أحرف الزيادة في الأفعال: <b>أُطلِق، ينتهي، استُحدِث، شاركَت، تعدّدَت، درّسَت</b>.',
+k:[['همزه'],['وصل'],['سين'],['الف'],['تضعيف'],['تاء']],
+a:T(['الفعل','جذره','أحرف الزيادة'],[['أُطلق','ط ل ق','الهمزة'],['ينتهي','ن ه ي','همزة الوصل، والتاء'],['استُحدث','ح د ث','همزة الوصل، والسين، والتاء'],['شاركت','ش ر ك','الألف'],['تعددت','ع د د','التاء، والتضعيف'],['درّست','د ر س','التضعيف']]),
+e:'أعيد الفعل إلى الماضي المجرد وأقارنه به؛ الحروف الزائدة عن الجذر هي أحرف الزيادة، وتجمعها كلمة <b>(سألتمونيها)</b>، والتضعيف زيادة أيضًا.'},
+
+{s:P2,h:'أوظّف (١)',
+q:'اقرأ الفقرة، وضع خطًا تحت الأفعال المجردة، وخطين تحت المزيدة:<br>«<b>يعدّ</b> مبحث التربية المهنية من المباحث الرئيسة التي <b>تشكّل</b> قاعدة مهمة … بما <b>يؤهّلهم</b> ليكونوا قادرين … بما <b>يتطابق</b> والأهداف المرجوة. وعليه <b>يكون</b> للمبحث دور فاعل في خلق جيل <b>يحترم</b> العمل المهني».',
+k:[['يعد'],['يكون'],['يحترم'],['تشكل'],['يؤهل'],['يتطابق']],
+a:T(['أفعال مجردة','أفعال مزيدة'],[['يعدّ (ع د د)، يكون، يحترم','تشكّل (بالتضعيف)، يؤهّل (بالتضعيف)، يتطابق (التاء والألف)']]),
+e:'نردّ كل فعل إلى الماضي: (عدّ، كان، احترم؟ لا: حَرُم أصله ثلاثي) نجد أن «يعدّ، يكون، يحترم» جذورها بلا زيادة، أما «شكّل، أهّل، تطابق» فيها زيادة. وتشديد «يعدّ» أصلي لأن جذرها (ع د د).'},
+
+{s:P2,h:'أوظّف (٢)',
+q:'عيّن أحرف الزيادة في الأفعال المخطوطة:<br>أ) ﴿<b>فكذّبوه</b> فعقروها فدمدم عليهم ربهم بذنبهم <b>فسوّاها</b>﴾<br>ب) ﴿والنهار إذا <b>تجلّى</b>﴾<br>ج) <b>ضاعفَ</b> محمد جهده في العمل',
+k:[['تضعيف'],['تاء'],['الف']],
+a:T(['الفعل','الجذر','حرف الزيادة'],[['كذّبوه','ك ذ ب','التضعيف'],['سوّاها','س و ي','التضعيف'],['تجلّى','ج ل ي','التاء والتضعيف'],['ضاعف','ض ع ف','الألف']]),
+e:'نعيد الفعل إلى الماضي ونحذف أحرف الزيادة: «كذّب» ← زيادة بتضعيف الذال، «تجلّى» ← التاء والتضعيف، «ضاعف» ← الألف بعد الضاد.'},
+
+{s:P2,h:'أوظّف (٣)',
+q:'املأ الفراغ بفعل مزيد مناسب:<br>أ) ……… الإسلام الناس من الظلمات إلى النور. (مزيد بحرف)<br>ب) ……… الحريق في المصنع بعد حدوث تماس كهربائي. (مزيد بحرفين)<br>ج) ……… أبي الضيوف بحفاوة. (مزيد بثلاثة أحرف)',
+k:[['اخرج','انقذ','اهدي','ادخل'],['اندلع','انتشر','اشتعل','انطلق'],['استقبل','استضاف']],
+a:'أ) <b>أخرجَ</b> (زيادة الهمزة).<br>ب) <b>اندلعَ</b> (همزة الوصل والنون).<br>ج) <b>استقبلَ</b> (همزة الوصل والسين والتاء).',
+e:'عدد الأحرف الزائدة يحدد الوزن: حرف واحد مثل (أفعل)، وحرفان مثل (انفعل / افتعل)، وثلاثة مثل (استفعل).'},
+
+{s:P2,h:'أوظّف (٤)',
+q:'اجعل الأفعال الآتية مزيدة، ثم وظّفها في جمل من إنشائك: <b>عَلِمَ، مدَّ، بعثر، طمأن</b>.',
+k:[['اعلم','علم','تعلم'],['امتد','امد','تمدد','استمد'],['تبعثر'],['اطمان']],
+a:T(['الفعل','المزيد','مثال'],[['عَلِمَ','أعلمَ / علّمَ / تعلّمَ','علّمَ المعلمُ الطلابَ.'],['مدَّ','امتدّ / أمدَّ','امتدّت الحديقةُ حول البيت.'],['بعثر','تبعثر','تبعثرت الأوراقُ على الطاولة.'],['طمأن','اطمأنّ','اطمأنّ الطالبُ على نتيجته.']]),
+e:'نضيف حرفًا أو أكثر من أحرف (سألتمونيها) إلى الفعل المجرد دون تغيير جذره، ثم نضعه في جملة تامة المعنى.'}
+];
+
+const total=Q.length;
+const st=Q.map(()=>({t:'',sc:null,done:false}));
+let i=0;
+const $=id=>document.getElementById(id);
+
+function grade(q,t){
+ const miss=[];let hit=0;
+ q.k.forEach(g=>{g.some(a=>has(t,a))?hit++:miss.push(g[0] instanceof RegExp?'حرف الجر مع الكلمة':g[0])});
+ return {f:hit/q.k.length,miss};
+}
+function draw(){
+ const q=Q[i],s=st[i];
+ $('counter').textContent='السؤال '+(i+1)+' من '+total;
+ $('pct').textContent=Math.round((i+1)/total*100)+'%';
+ $('bar').style.width=((i+1)/total*100)+'%';
+ $('sec').textContent=q.s;$('head').textContent=q.h;
+ $('qtext').innerHTML=q.q;
+ $('ta').value=s.t;
+ $('prev').disabled=i===0;$('next').disabled=i===total-1;
+ $('out').innerHTML='';
+ if(s.done)show();
+ dots();
+ const sum=st.reduce((a,x)=>a+(x.sc||0),0);
+ $('score').textContent='النتيجة: '+(Math.round(sum*10)/10)+' / '+total;
+}
+function show(){
+ const q=Q[i],s=st[i],r=grade(q,s.t);
+ let cls,msg;
+ if(!s.t.trim()){cls='r-no';msg='لم تكتب إجابة. جرّب الكتابة أولًا ثم قارن بالنموذج.'}
+ else if(r.f>=.8){cls='r-ok';msg='ممتاز! إجابتك تغطي الأفكار الأساسية ✔'}
+ else if(r.f>=.5){cls='r-wn';msg='جيدة، لكن تنقصها أفكار: '+r.miss.join('، ')}
+ else{cls='r-no';msg='حاول مرة أخرى؛ لم تظهر أغلب الأفكار الأساسية. ركّز على: '+r.miss.join('، ')}
+ $('out').innerHTML='<div class="res '+cls+'">'+msg+'</div>'+
+  '<div><h3 class="font-extrabold mb-1" style="color:var(--ac)">الإجابة النموذجية</h3><div class="ans leading-loose">'+q.a+'</div></div>'+
+  '<div class="exp"><b style="color:var(--ac2)">شرح مبسط:</b> '+q.e+'</div>';
+}
+function dots(){
+ $('dots').innerHTML='';
+ Q.forEach((_,n)=>{
+  const b=document.createElement('button');
+  const f=st[n].sc,c=f==null?'':f>=.8?'ok':f>=.5?'wn':'no';
+  b.className='dot '+c+(n===i?' cur':'');b.textContent=n+1;b.setAttribute('aria-label','السؤال '+(n+1));
+  b.onclick=()=>{st[i].t=$('ta').value;i=n;draw()};
+  $('dots').appendChild(b);
+ });
+}
+$('chk').onclick=()=>{const s=st[i];s.t=$('ta').value;s.sc=s.t.trim()?grade(Q[i],s.t).f:0;s.done=true;draw();$('out').scrollIntoView({behavior:'smooth',block:'nearest'})};
+$('clr').onclick=()=>{st[i]={t:'',sc:null,done:false};draw();$('ta').focus()};
+$('next').onclick=()=>{st[i].t=$('ta').value;if(i<total-1){i++;draw();window.scrollTo({top:0,behavior:'smooth'})}};
+$('prev').onclick=()=>{st[i].t=$('ta').value;if(i>0){i--;draw();window.scrollTo({top:0,behavior:'smooth'})}};
+$('theme').onclick=()=>{const d=document.documentElement.classList.toggle('dark');$('theme').textContent=d?'☀️':'🌙'};
+if(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){document.documentElement.classList.add('dark');$('theme').textContent='☀️'}
+draw();
+</script>
+</body>
+</html>
